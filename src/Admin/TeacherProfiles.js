@@ -1,0 +1,1042 @@
+import React, { useState } from "react";
+import { Link } from "react-router-dom";
+import Sidebar from "./Sidebar";
+import ProfileImg from "../Image/profile.png";
+import {
+  CircleChevronLeft,
+  CircleChevronRight,
+  ArrowDownWideNarrow,
+  SquarePen,
+} from "lucide-react";
+import userStudent from "../Image/userStudent.svg";
+import Availability from "./Availability";
+import TeacherClass from "../Teacher/TeacherClass";
+import TeacherTimeLine from "../Teacher/TeacherTimeLine";
+import ChatInterface from "./ChatInterface";
+import AdminTeacherClass from "./AdminTeacherClass";
+import AdminTeacherTimeLine from "./AdminTeacherTimeLine";
+
+function TeacherProfiles() {
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+
+  const toggleSidebar = () => {
+    setIsSidebarOpen(!isSidebarOpen);
+  };
+
+  const [urls, setUrls] = useState([{ id: Date.now() }]);
+
+  const addURLField = () => {
+    setUrls([...urls, { id: Date.now() }]);
+  };
+
+  const removeURLField = (id) => {
+    setUrls(urls.filter((url) => url.id !== id));
+  };
+  return (
+    <div>
+      <Sidebar isSidebarOpen={isSidebarOpen} toggleSidebar={toggleSidebar} />
+      <div
+        className={`asside ${
+          isSidebarOpen ? "sidebar-open" : "sidebar-closed"
+        }`}
+      >
+        <div className="container-fluid">
+          <div className="row">
+            <div className="col-12 py-20">
+              <div className="back-to-user">
+                <Link to={"/"}>
+                  <i className="fa-solid fa-angles-left"></i> Back to User
+                </Link>
+              </div>
+              <div className="row">
+                <div className="col-lg-3 col-md-12 col-12">
+                  <div className="profile-section">
+                    <div className="profile-edit-dp">
+                      <i className="fa-solid fa-pencil text-white"></i>
+                      <h3>Profile</h3>
+                      <Link>
+                        <i className="fa-solid fa-pencil"></i>
+                      </Link>
+                    </div>
+                    <div className="pro-details-dp">
+                      <img src={ProfileImg} alt="" />
+                      <h4>Sophia Hernandez</h4>
+                      <div className="active-adult">
+                        <p>Active</p>
+                        <p>Teacher</p>
+                      </div>
+                    </div>
+                    <div className="mail-cale-visible">
+                      <p>
+                        <i className="fa-solid fa-envelope"></i>
+                        mia.johnson@example.com
+                      </p>
+                      <p>
+                        <span>15</span> Calendar
+                      </p>
+                    </div>
+                  </div>
+                  <div className="profile-section">
+                    <div className="private-min">
+                      <div className="title-default">
+                        <h5>Defalut Settings</h5>
+                        <Link to={"#"}>
+                          <i className="fa-solid fa-pen-to-square"></i>
+                        </Link>
+                      </div>
+                      <h6>Defalut Discount</h6>
+                      <p>20 %</p>
+                      <h6>Defalut Credit Type</h6>
+                      <p>60 min Private class</p>
+                    </div>
+                  </div>
+                  <div className="profile-section">
+                    <div className="private-min">
+                      <div className="title-default">
+                        <h5>Notes</h5>
+                        <Link to={"#"}>
+                          <i className="fa-solid fa-pen-to-square"></i>
+                        </Link>
+                      </div>
+                      <h6>Defalut Discount</h6>
+                      <p>20 %</p>
+                      <h6>Defalut Credit Type</h6>
+                      <p>60 min Private class</p>
+                    </div>
+                  </div>
+                </div>
+                <div className="col-lg-9 col-md-12 col-12">
+                  <div className="profile-page-tab">
+                    <div className="profile-section">
+                      <nav>
+                        <div
+                          className="nav nav-tabs"
+                          id="nav-tab"
+                          role="tablist"
+                        >
+                          <button
+                            className="nav-link active"
+                            id="nav-1-tab"
+                            data-bs-toggle="tab"
+                            data-bs-target="#nav-1"
+                            type="button"
+                            role="tab"
+                            aria-controls="nav-1"
+                            aria-selected="true"
+                          >
+                            Student
+                          </button>
+                          <button
+                            className="nav-link"
+                            id="nav-2-tab"
+                            data-bs-toggle="tab"
+                            data-bs-target="#nav-2"
+                            type="button"
+                            role="tab"
+                            aria-controls="nav-2"
+                            aria-selected="false"
+                          >
+                            Payroll
+                          </button>
+                          <button
+                            className="nav-link"
+                            id="nav-3-tab"
+                            data-bs-toggle="tab"
+                            data-bs-target="#nav-3"
+                            type="button"
+                            role="tab"
+                            aria-controls="nav-3"
+                            aria-selected="false"
+                          >
+                            Availability
+                          </button>
+                          <button
+                            className="nav-link"
+                            id="nav-4-tab"
+                            data-bs-toggle="tab"
+                            data-bs-target="#nav-4"
+                            type="button"
+                            role="tab"
+                            aria-controls="nav-4"
+                            aria-selected="false"
+                          >
+                            Assigned Courses
+                          </button>
+                          <button
+                            className="nav-link"
+                            id="nav-5-tab"
+                            data-bs-toggle="tab"
+                            data-bs-target="#nav-5"
+                            type="button"
+                            role="tab"
+                            aria-controls="nav-5"
+                            aria-selected="false"
+                          >
+                            Classes
+                          </button>
+                          <button
+                            className="nav-link"
+                            id="nav-10-tab"
+                            data-bs-toggle="tab"
+                            data-bs-target="#nav-10"
+                            type="button"
+                            role="tab"
+                            aria-controls="nav-10"
+                            aria-selected="false"
+                          >
+                            Time Line
+                          </button>
+                          <button
+                            className="nav-link"
+                            id="nav-11-tab"
+                            data-bs-toggle="tab"
+                            data-bs-target="#nav-11"
+                            type="button"
+                            role="tab"
+                            aria-controls="nav-11"
+                            aria-selected="false"
+                          >
+                            Chat &Resourses
+                          </button>
+                        </div>
+                      </nav>
+                    </div>
+                    <div className="tab-content" id="nav-tabContent">
+                      <div
+                        className="tab-pane fade show active"
+                        id="nav-1"
+                        role="tabpanel"
+                        aria-labelledby="nav-1-tab"
+                      >
+                        <div>
+                          <div className="table-teacher table-tea-pro table-responsive">
+                            <table className="table vertical mb-0">
+                              <thead>
+                                <tr>
+                                  <th>Name </th>
+                                  <th>No.Of Classes</th>
+                                  <th>Course</th>
+                                  <th>Class Type</th>
+                                </tr>
+                              </thead>
+                              <tbody>
+                                <tr>
+                                  <td>
+                                    <div className="email-thom">
+                                      <h4>Xyz</h4>
+                                    </div>
+                                  </td>
+                                  <td>
+                                    <div className="email-thom">
+                                      <h4>1</h4>
+                                    </div>
+                                  </td>
+                                  <td>
+                                    <div className="email-thom">
+                                      <h4>Guitar</h4>
+                                    </div>
+                                  </td>
+                                  <td>
+                                    <div className="email-thom">
+                                      <h4>60 Min Private Class</h4>
+                                    </div>
+                                  </td>
+                                </tr>
+                                <tr>
+                                  <td>
+                                    <div className="email-thom">
+                                      <h4>Xyz</h4>
+                                    </div>
+                                  </td>
+                                  <td>
+                                    <div className="email-thom">
+                                      <h4>1</h4>
+                                    </div>
+                                  </td>
+                                  <td>
+                                    <div className="email-thom">
+                                      <h4>Guitar</h4>
+                                    </div>
+                                  </td>
+                                  <td>
+                                    <div className="email-thom">
+                                      <h4>60 Min Private Class</h4>
+                                    </div>
+                                  </td>
+                                </tr>
+                                <tr>
+                                  <td>
+                                    <div className="email-thom">
+                                      <h4>Xyz</h4>
+                                    </div>
+                                  </td>
+                                  <td>
+                                    <div className="email-thom">
+                                      <h4>1</h4>
+                                    </div>
+                                  </td>
+                                  <td>
+                                    <div className="email-thom">
+                                      <h4>Guitar</h4>
+                                    </div>
+                                  </td>
+                                  <td>
+                                    <div className="email-thom">
+                                      <h4>60 Min Private Class</h4>
+                                    </div>
+                                  </td>
+                                </tr>
+                                <tr>
+                                  <td>
+                                    <div className="email-thom">
+                                      <h4>Xyz</h4>
+                                    </div>
+                                  </td>
+                                  <td>
+                                    <div className="email-thom">
+                                      <h4>1</h4>
+                                    </div>
+                                  </td>
+                                  <td>
+                                    <div className="email-thom">
+                                      <h4>Guitar</h4>
+                                    </div>
+                                  </td>
+                                  <td>
+                                    <div className="email-thom">
+                                      <h4>60 Min Private Class</h4>
+                                    </div>
+                                  </td>
+                                </tr>
+                              </tbody>
+
+                              {/* Edit Modal  */}
+                              <div
+                                className="modal fade"
+                                id="edittransactiontype"
+                                tabindex="-1"
+                                aria-labelledby="exampleModalLabel"
+                                aria-hidden="true"
+                              >
+                                <div className="modal-dialog modal-dialog-centered">
+                                  <div className="modal-content">
+                                    <div className="modal-close-btn">
+                                      <h5 id="exampleModalLabel">Edit</h5>
+                                      <button
+                                        type="button"
+                                        className="btn-close"
+                                        data-bs-dismiss="modal"
+                                        aria-label="Close"
+                                      ></button>
+                                    </div>
+                                    <div className="modal-body ">
+                                      <div className="form-group group-name">
+                                        <label htmlFor="Group">Type</label>
+                                        <input
+                                          type="text"
+                                          name="Group"
+                                          id=""
+                                          placeholder="Purchase"
+                                        />
+                                      </div>
+                                      <div className="form-group group-name">
+                                        <label htmlFor="Group">
+                                          Student Name
+                                        </label>
+                                        <input
+                                          type="text"
+                                          name="Group"
+                                          id=""
+                                          placeholder="Xyz"
+                                        />
+                                      </div>
+                                      <div className="form-group group-name">
+                                        <label htmlFor="Group">Date</label>
+                                        <input type="date" name="Group" id="" />
+                                      </div>
+                                      <div className="form-group group-name">
+                                        <label htmlFor="Group">Credit</label>
+                                        <input
+                                          type="text"
+                                          name="Group"
+                                          id=""
+                                          placeholder="8"
+                                        />
+                                      </div>
+                                      <div className="form-group group-name">
+                                        <label htmlFor="Group">Balance</label>
+                                        <input
+                                          type="text"
+                                          name="Group"
+                                          id=""
+                                          placeholder="8"
+                                        />
+                                      </div>
+                                      <div className="form-group group-name">
+                                        <label htmlFor="Group">Comment</label>
+                                        <textarea
+                                          className="form-control"
+                                          id="exampleFormControlTextarea1"
+                                          rows="3"
+                                          placeholder="Customer Convenience"
+                                        ></textarea>
+                                      </div>
+                                    </div>
+                                    <div className="footer-modal pt-0">
+                                      <button
+                                        type="button"
+                                        className="btn btn-cancel-modal"
+                                        data-bs-dismiss="modal"
+                                      >
+                                        Cancel
+                                      </button>
+                                      <button
+                                        type="button"
+                                        className="btn btn-save-modal"
+                                      >
+                                        Save
+                                      </button>
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+                            </table>
+                          </div>
+                          <div className="right-left">
+                            <button className="right-next">
+                              <CircleChevronLeft />
+                            </button>
+                            <button className="next-btn next-active">1</button>
+                            <button className="next-btn ">2</button>
+                            <button className="next-btn ">3</button>
+                            <button className="next-btn ">5</button>
+                            <button className="next-btn ">5</button>
+                            <button className="right-next">
+                              <CircleChevronRight />
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                      <div
+                        className="tab-pane fade"
+                        id="nav-2"
+                        role="tabpanel"
+                        aria-labelledby="nav-2-tab"
+                      >
+                        <div>
+                          <div className="base-owing">
+                            <h4>
+                              Base Owing: 400 as of <span>25-02-2025</span>
+                            </h4>
+                          </div>
+                          <div className="student-table-border">
+                            <div className="student-table">
+                              <div className="btn-select">
+                                <button
+                                  className="btn-add-new"
+                                  type="button"
+                                  data-bs-toggle="modal"
+                                  data-bs-target="#exampleModal"
+                                >
+                                  + Add
+                                </button>
+
+                                <div
+                                  className="modal fade"
+                                  id="exampleModal"
+                                  tabindex="-1"
+                                  aria-labelledby="exampleModalLabel"
+                                  aria-hidden="true"
+                                >
+                                  <div className="modal-dialog modal-dialog-centered">
+                                    <div className="modal-content">
+                                      <div className="table-responsive text-center table-teacher-main">
+                                        <table className="table table-bordered">
+                                          <tbody>
+                                            <tr>
+                                              <td>
+                                                <div className="teacher-table">
+                                                  <h4>
+                                                    <td>Date</td>
+                                                  </h4>
+                                                </div>
+                                              </td>
+                                              <td>
+                                                <div className="teacher-table">
+                                                  <input
+                                                    type="date"
+                                                    name=""
+                                                    id=""
+                                                  />
+                                                </div>
+                                              </td>
+                                            </tr>
+                                            <tr>
+                                              <td>
+                                                <div className="teacher-table">
+                                                  <h4>
+                                                    <td>Credit Group</td>
+                                                  </h4>
+                                                </div>
+                                              </td>
+                                              <td>
+                                                <div className="teacher-table">
+                                                  <select aria-label="Default select example">
+                                                    <option selected></option>
+                                                    <option value="1">
+                                                      One
+                                                    </option>
+                                                    <option value="2">
+                                                      Two
+                                                    </option>
+                                                    <option value="3">
+                                                      Three
+                                                    </option>
+                                                  </select>
+                                                </div>
+                                              </td>
+                                            </tr>
+                                            <tr>
+                                              <td>
+                                                <div className="teacher-table">
+                                                  <h4>
+                                                    <td>Class Type</td>
+                                                  </h4>
+                                                </div>
+                                              </td>
+                                              <td>
+                                                <div className="teacher-table">
+                                                  <select aria-label="Default select example">
+                                                    <option selected></option>
+                                                    <option value="1">
+                                                      One
+                                                    </option>
+                                                    <option value="2">
+                                                      Two
+                                                    </option>
+                                                    <option value="3">
+                                                      Three
+                                                    </option>
+                                                  </select>
+                                                </div>
+                                              </td>
+                                            </tr>
+                                            <tr>
+                                              <td>
+                                                <div className="teacher-table">
+                                                  <h4>
+                                                    <td>Student Name</td>
+                                                  </h4>
+                                                </div>
+                                              </td>
+                                              <td>
+                                                <div className="teacher-table">
+                                                  <input
+                                                    type="text"
+                                                    name=""
+                                                    id=""
+                                                  />
+                                                </div>
+                                              </td>
+                                            </tr>
+                                            <tr>
+                                              <td>
+                                                <div className="teacher-table">
+                                                  <h4>
+                                                    <td>No.of Student </td>
+                                                  </h4>
+                                                </div>
+                                              </td>
+                                              <td>
+                                                <div className="teacher-table">
+                                                  <input
+                                                    type="text"
+                                                    name=""
+                                                    id=""
+                                                  />
+                                                </div>
+                                              </td>
+                                            </tr>
+                                            <tr>
+                                              <td>
+                                                <div className="teacher-table">
+                                                  <h4>
+                                                    <td>Income </td>
+                                                  </h4>
+                                                </div>
+                                              </td>
+                                              <td>
+                                                <div className="teacher-table">
+                                                  <input
+                                                    type="text"
+                                                    name=""
+                                                    id=""
+                                                  />
+                                                </div>
+                                              </td>
+                                            </tr>
+                                            <tr>
+                                              <td>
+                                                <div className="teacher-table">
+                                                  <h4>
+                                                    <td>Type</td>
+                                                  </h4>
+                                                </div>
+                                              </td>
+                                              <td>
+                                                <div className="teacher-table">
+                                                  <select aria-label="Default select example">
+                                                    <option selected></option>
+                                                    <option value="1">
+                                                      One
+                                                    </option>
+                                                    <option value="2">
+                                                      Two
+                                                    </option>
+                                                    <option value="3">
+                                                      Three
+                                                    </option>
+                                                  </select>
+                                                </div>
+                                              </td>
+                                            </tr>
+                                            <tr>
+                                              <td>
+                                                <div>
+                                                  <button
+                                                    type="button"
+                                                    className="btn btn-cancel-modal"
+                                                    data-bs-dismiss="modal"
+                                                  >
+                                                    Cancel
+                                                  </button>
+                                                </div>
+                                              </td>
+                                              <td>
+                                                <div>
+                                                  <button
+                                                    type="button"
+                                                    className="btn btn-save-modal"
+                                                  >
+                                                    Save
+                                                  </button>
+                                                </div>
+                                              </td>
+                                            </tr>
+                                          </tbody>
+                                        </table>
+                                      </div>
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+                              <div className="store-btn-flex">
+                                <div className="dropdown">
+                                  <a
+                                    className="store-btn"
+                                    href="#"
+                                    role="button"
+                                    data-bs-toggle="dropdown"
+                                    aria-expanded="false"
+                                  >
+                                    <ArrowDownWideNarrow size={20} /> Sort
+                                    <i className="fa-solid fa-caret-down"></i>
+                                  </a>
+
+                                  <ul className="dropdown-menu">
+                                    <li>
+                                      <button className="dropdown-item excel-dropdown">
+                                        <i className="fa-solid fa-download"></i>
+                                        Download as Excel
+                                      </button>
+                                    </li>
+                                  </ul>
+                                </div>
+
+                                <div className="dropdown">
+                                  <button
+                                    className="store-btn "
+                                    href="#"
+                                    role="button"
+                                    data-bs-toggle="dropdown"
+                                    aria-expanded="false"
+                                  >
+                                    <i className="fa-solid fa-magnifying-glass"></i>
+                                    Search
+                                    <i className="fa-solid fa-caret-down"></i>
+                                  </button>
+
+                                  <ul className="dropdown-menu">
+                                    <li>
+                                      <div className="dropdown-item dropdown-input">
+                                        <div className="search-icon">
+                                          <i className="fa-solid fa-magnifying-glass"></i>
+                                        </div>
+                                        <input
+                                          type="text"
+                                          name=""
+                                          placeholder="Search....."
+                                          id=""
+                                        />
+                                      </div>
+                                    </li>
+
+                                    <li>
+                                      <div className="by-status dropdown-item">
+                                        <h4>By Status</h4>
+                                        <input type="text" name="" id="" />
+                                      </div>
+                                      {/* <button className="dropdown-item excel-dropdown"></button> */}
+                                    </li>
+
+                                    <li>
+                                      <div className="by-status dropdown-item mb-3">
+                                        <h4>By Teacher</h4>
+                                        <input type="text" name="" id="" />
+                                      </div>
+                                      {/* <button className="dropdown-item excel-dropdown"></button> */}
+                                    </li>
+                                    <li>
+                                      <div className="dropdown-item dropdown-clear">
+                                        <button className="by-clear">
+                                          Clear
+                                        </button>
+                                        <button className="by-clear by-search">
+                                          Search
+                                        </button>
+                                      </div>
+                                    </li>
+                                  </ul>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        <div>
+                          <div className="table-teacher table-responsive table-tea-pro">
+                            <table className="table vertical mb-0">
+                              <thead>
+                                <tr>
+                                  <th>Date </th>
+                                  <th>Credit Group</th>
+                                  <th>Class Type</th>
+                                  <th>Student Name</th>
+                                  <th>No.of Student </th>
+                                  <th>Type </th>
+                                  <th>Income </th>
+                                  <th>Balance </th>
+                                  <th>Comment </th>
+                                </tr>
+                              </thead>
+                              <tbody>
+                                <tr>
+                                  <td>
+                                    <div className="email-thom">
+                                      <h4>25 FEB 2025</h4>
+                                    </div>
+                                  </td>
+                                  <td>
+                                    <div className="email-thom">
+                                      <h4>Global</h4>
+                                    </div>
+                                  </td>
+                                  <td>
+                                    <div className="email-thom">
+                                      <h4>40 Min Private Class</h4>
+                                    </div>
+                                  </td>
+                                  <td>
+                                    <div className="email-thom">
+                                      <h4>XUJ</h4>
+                                    </div>
+                                  </td>
+                                  <td>
+                                    <div className="email-thom">
+                                      <h4>1</h4>
+                                    </div>
+                                  </td>
+                                  <td>
+                                    <div className="email-thom">
+                                      <h4>Class Joined</h4>
+                                    </div>
+                                  </td>
+                                  <td>
+                                    <div className="email-thom">
+                                      <h4>400</h4>
+                                    </div>
+                                  </td>
+                                  <td>
+                                    <div className="email-thom">
+                                      <h4>400</h4>
+                                    </div>
+                                  </td>
+                                  <td>
+                                    <div className="email-thom">
+                                      <button className="btn-edit">
+                                        <SquarePen />
+                                      </button>
+                                    </div>
+                                  </td>
+                                </tr>
+                                <tr>
+                                  <td>
+                                    <div className="email-thom">
+                                      <h4>25 FEB 2025</h4>
+                                    </div>
+                                  </td>
+                                  <td>
+                                    <div className="email-thom">
+                                      <h4>Global</h4>
+                                    </div>
+                                  </td>
+                                  <td>
+                                    <div className="email-thom">
+                                      <h4>40 Min Private Class</h4>
+                                    </div>
+                                  </td>
+                                  <td>
+                                    <div className="email-thom">
+                                      <h4>XUJ</h4>
+                                    </div>
+                                  </td>
+                                  <td>
+                                    <div className="email-thom">
+                                      <h4>1</h4>
+                                    </div>
+                                  </td>
+                                  <td>
+                                    <div className="email-thom">
+                                      <h4>Class Joined</h4>
+                                    </div>
+                                  </td>
+                                  <td>
+                                    <div className="email-thom">
+                                      <h4>400</h4>
+                                    </div>
+                                  </td>
+                                  <td>
+                                    <div className="email-thom">
+                                      <h4>400</h4>
+                                    </div>
+                                  </td>
+                                  <td>
+                                    <div className="email-thom">
+                                      <button className="btn-edit">
+                                        <SquarePen />
+                                      </button>
+                                    </div>
+                                  </td>
+                                </tr>
+                                <tr>
+                                  <td>
+                                    <div className="email-thom">
+                                      <h4>25 FEB 2025</h4>
+                                    </div>
+                                  </td>
+                                  <td>
+                                    <div className="email-thom">
+                                      <h4>Global</h4>
+                                    </div>
+                                  </td>
+                                  <td>
+                                    <div className="email-thom">
+                                      <h4>40 Min Private Class</h4>
+                                    </div>
+                                  </td>
+                                  <td>
+                                    <div className="email-thom">
+                                      <h4>XUJ</h4>
+                                    </div>
+                                  </td>
+                                  <td>
+                                    <div className="email-thom">
+                                      <h4>1</h4>
+                                    </div>
+                                  </td>
+                                  <td>
+                                    <div className="email-thom">
+                                      <h4>Class Joined</h4>
+                                    </div>
+                                  </td>
+                                  <td>
+                                    <div className="email-thom">
+                                      <h4>400</h4>
+                                    </div>
+                                  </td>
+                                  <td>
+                                    <div className="email-thom">
+                                      <h4>400</h4>
+                                    </div>
+                                  </td>
+                                  <td>
+                                    <div className="email-thom">
+                                      <button className="btn-edit">
+                                        <SquarePen />
+                                      </button>
+                                    </div>
+                                  </td>
+                                </tr>
+                              </tbody>
+
+                              {/* Edit Modal  */}
+                              <div
+                                className="modal fade"
+                                id="edittransactiontype"
+                                tabindex="-1"
+                                aria-labelledby="exampleModalLabel"
+                                aria-hidden="true"
+                              >
+                                <div className="modal-dialog modal-dialog-centered">
+                                  <div className="modal-content">
+                                    <div className="modal-close-btn">
+                                      <h5 id="exampleModalLabel">Edit</h5>
+                                      <button
+                                        type="button"
+                                        className="btn-close"
+                                        data-bs-dismiss="modal"
+                                        aria-label="Close"
+                                      ></button>
+                                    </div>
+                                    <div className="modal-body ">
+                                      <div className="form-group group-name">
+                                        <label htmlFor="Group">Type</label>
+                                        <input
+                                          type="text"
+                                          name="Group"
+                                          id=""
+                                          placeholder="Purchase"
+                                        />
+                                      </div>
+                                      <div className="form-group group-name">
+                                        <label htmlFor="Group">
+                                          Student Name
+                                        </label>
+                                        <input
+                                          type="text"
+                                          name="Group"
+                                          id=""
+                                          placeholder="Xyz"
+                                        />
+                                      </div>
+                                      <div className="form-group group-name">
+                                        <label htmlFor="Group">Date</label>
+                                        <input type="date" name="Group" id="" />
+                                      </div>
+                                      <div className="form-group group-name">
+                                        <label htmlFor="Group">Credit</label>
+                                        <input
+                                          type="text"
+                                          name="Group"
+                                          id=""
+                                          placeholder="8"
+                                        />
+                                      </div>
+                                      <div className="form-group group-name">
+                                        <label htmlFor="Group">Balance</label>
+                                        <input
+                                          type="text"
+                                          name="Group"
+                                          id=""
+                                          placeholder="8"
+                                        />
+                                      </div>
+                                      <div className="form-group group-name">
+                                        <label htmlFor="Group">Comment</label>
+                                        <textarea
+                                          className="form-control"
+                                          id="exampleFormControlTextarea1"
+                                          rows="3"
+                                          placeholder="Customer Convenience"
+                                        ></textarea>
+                                      </div>
+                                    </div>
+                                    <div className="footer-modal pt-0">
+                                      <button
+                                        type="button"
+                                        className="btn btn-cancel-modal"
+                                        data-bs-dismiss="modal"
+                                      >
+                                        Cancel
+                                      </button>
+                                      <button
+                                        type="button"
+                                        className="btn btn-save-modal"
+                                      >
+                                        Save
+                                      </button>
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+                            </table>
+                          </div>
+                          <div className="right-left">
+                            <button className="right-next">
+                              <CircleChevronLeft />
+                            </button>
+                            <button className="next-btn next-active">1</button>
+                            <button className="next-btn ">2</button>
+                            <button className="next-btn ">3</button>
+                            <button className="next-btn ">5</button>
+                            <button className="next-btn ">5</button>
+                            <button className="right-next">
+                              <CircleChevronRight />
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                      <div
+                        className="tab-pane fade"
+                        id="nav-3"
+                        role="tabpanel"
+                        aria-labelledby="nav-3-tab"
+                      >
+                        <Availability />
+                      </div>
+                      <div
+                        className="tab-pane fade"
+                        id="nav-4"
+                        role="tabpanel"
+                        aria-labelledby="nav-4-tab"
+                      >
+                        ...
+                      </div>
+                      <div
+                        className="tab-pane fade"
+                        id="nav-5"
+                        role="tabpanel"
+                        aria-labelledby="nav-5-tab"
+                      >
+                        {/* <TeacherClass /> */}
+                        <AdminTeacherClass />
+                      </div>
+                      <div
+                        className="tab-pane fade"
+                        id="nav-10"
+                        role="tabpanel"
+                        aria-labelledby="nav-10-tab"
+                      >
+                        {/* <TeacherTimeLine /> */}
+                        <AdminTeacherTimeLine />
+                      </div>
+                      <div
+                        className="tab-pane fade"
+                        id="nav-11"
+                        role="tabpanel"
+                        aria-labelledby="nav-11-tab"
+                      >
+                        <ChatInterface />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default TeacherProfiles;
